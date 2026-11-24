@@ -123,3 +123,6 @@ eval "$(zoxide init --cmd cd zsh)"
 if [ -d "$HOME/.docker/completions" ]; then
   fpath=("$HOME/.docker/completions" $fpath)
 fi
+
+# Added by codebase-memory-mcp install
+export PATH="/home/mark/.local/bin:$PATH"

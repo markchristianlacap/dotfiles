@@ -48,3 +48,6 @@ XF86AudioMute
 # open bluetooth manager  
 super + shift + b
   kitty bluetui	
+
+super + shift + r
+  sh $HOME/.scripts/remmina.sh 
