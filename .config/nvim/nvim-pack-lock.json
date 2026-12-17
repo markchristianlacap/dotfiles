@@ -6,7 +6,7 @@
       "version": "'v1'"
     },
     "conform.nvim": {
-      "rev": "016802de402556da54c36bd7359b441266b01cdd",
+      "rev": "a4938f667f36de219b97becb363c6d2296150ef2",
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "csharp-namespace.nvim": {
@@ -38,7 +38,7 @@
       "src": "https://github.com/mason-org/mason.nvim"
     },
     "mini.nvim": {
-      "rev": "e199196f5ed6b085743da6a808e6c8510698cdce",
+      "rev": "76b6d4f51eaa6c0ff9c6ca3e4495076f2cf98316",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "miniharp.nvim": {
@@ -46,7 +46,7 @@
       "src": "https://github.com/vieitesss/miniharp.nvim"
     },
     "nvim-lspconfig": {
-      "rev": "4648fd8ba5c678d7e2db75ae44ffac269bb589d8",
+      "rev": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-ts-context-commentstring": {
@@ -54,7 +54,7 @@
       "src": "https://github.com/JoosepAlviste/nvim-ts-context-commentstring"
     },
     "oil.nvim": {
-      "rev": "d3733d933833a0e59b813ecec99341527adf0c28",
+      "rev": "a4f13bead0adbae0744ed8b9920144c9852e8a0f",
       "src": "https://github.com/stevearc/oil.nvim"
     },
     "roslyn.nvim": {
@@ -62,15 +62,15 @@
       "src": "https://github.com/seblyng/roslyn.nvim"
     },
     "smart-splits.nvim": {
-      "rev": "d3617de050f58e6f1f924b1401fba7677517c196",
+      "rev": "12e3fed9727567309770ff81083a380ad73912ec",
       "src": "https://github.com/mrjones2014/smart-splits.nvim"
     },
     "snacks.nvim": {
-      "rev": "882c996cf28183f4d63640de0b4c02ec886d01f2",
+      "rev": "e620d0144be6c3fba16026e94a98d4a56d56f1d1",
       "src": "https://github.com/folke/snacks.nvim"
     },
     "tree-sitter-manager.nvim": {
-      "rev": "06c90a3af8eb471f4a4ff979d681312284a8583a",
+      "rev": "81d83444d3ad56f613b70510a54313b44963a868",
       "src": "https://github.com/romus204/tree-sitter-manager.nvim"
     },
     "vim-fugitive": {

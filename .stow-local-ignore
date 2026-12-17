@@ -25,5 +25,4 @@ _darcs
 \.Xresources
 .*\.png
 .*\.jpg
-.*\.sh
 \.config/tmux/plugins
