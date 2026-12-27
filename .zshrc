@@ -127,4 +127,3 @@ fi
 export PATH="/home/mark/.local/bin:$PATH"
 export PATH=/opt/homebrew/opt/mysql-client/bin:$PATH
 
-. "$HOME/.config/laravel-cli/env.sh"
