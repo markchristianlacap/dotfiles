@@ -86,10 +86,10 @@ local settings: OmniWMSettings = {
             enabled = true,
         },
         kitty = {
-            enabled = true,
+            enabled = false,
         },
         neovim = {
-            enabled = true,
+            enabled = false,
         },
         terminalColors = "palette",
     },
@@ -144,21 +144,23 @@ local settings: OmniWMSettings = {
     },
     commandPalette = {
         disabledModes = {},
-        openExpanded = false,
+        openExpanded = true,
         searchedModes = {
             "windows",
             "applications",
             "commands",
             "files",
+            "menu",
+            "clipboard",
         },
-        unifiedSearch = false,
+        unifiedSearch = true,
     },
     dwindle = {
         defaultSplitRatio = 1,
         moveToRootStable = true,
         resizeStepPercent = 5,
         singleWindowFit = "fill",
-        smartSplit = false,
+        smartSplit = true,
         splitWidthMultiplier = 1,
         useGlobalGaps = true,
     },
@@ -167,7 +169,7 @@ local settings: OmniWMSettings = {
         crossesMonitorAtEdge = false,
         edgeNavigationEnabled = true,
         edgeNavigationInterval = 1.5,
-        followsMouse = false,
+        followsMouse = true,
         followsMouseOnlyFullyVisible = false,
         followsWindowToMonitor = false,
         lockModifier = "off",
@@ -177,14 +179,14 @@ local settings: OmniWMSettings = {
         raiseOnMouseFocus = false,
     },
     gaps = {
-        fullscreenUsesOuterGaps = false,
+        fullscreenUsesOuterGaps = true,
         outer = {
-            bottom = 0,
-            left = 0,
-            right = 0,
-            top = 0,
+            bottom = 5,
+            left = 5,
+            right = 5,
+            top = 5,
         },
-        size = 16,
+        size = 8,
     },
     general = {
         animationSpeed = 1,
@@ -197,16 +199,16 @@ local settings: OmniWMSettings = {
         hyperKeyModifiers = "Control+Option+Shift+Command",
         ipcEnabled = false,
         pausePalettePasteDuringSecureInput = true,
-        preventSleepEnabled = true,
+        preventSleepEnabled = false,
         restoreReopenedAppWindows = false,
         showSecureInputExplanation = true,
         slideWorkspaceSwitches = false,
         systemHyperTrigger = "Caps Lock",
-        tileSettingsWindow = false,
+        tileSettingsWindow = true,
         updateChecksEnabled = true,
         workspaceAutoBackAndForth = false,
         workspaceSlideDirection = "swipe",
-        workspaceSwitchWrapAround = true,
+        workspaceSwitchWrapAround = false,
     },
     gestures = {
         dwindleGroupDragAcrossDisplays = "group",
@@ -477,19 +479,19 @@ local settings: OmniWMSettings = {
             id = "switchWorkspace.previous",
         },
         {
-            binding = "Option+Left Arrow",
+            binding = "Option+H",
             id = "focus.left",
         },
         {
-            binding = "Option+Down Arrow",
+            binding = "Option+J",
             id = "focus.down",
         },
         {
-            binding = "Option+Up Arrow",
+            binding = "Option+K",
             id = "focus.up",
         },
         {
-            binding = "Option+Right Arrow",
+            binding = "Option+L",
             id = "focus.right",
         },
         {
@@ -1267,7 +1269,7 @@ local settings: OmniWMSettings = {
         entries = {},
         shell = "system",
         shellExecutable = "",
-        terminal = "terminal",
+        terminal = "ghostty",
     },
     monitorBarOverrides = {},
     monitorBorderOverrides = {},
@@ -1278,7 +1280,7 @@ local settings: OmniWMSettings = {
     mouseWarp = {
         constrainToArrangement = false,
         crossingAlignment = "proportional",
-        enabled = true,
+        enabled = false,
         margin = 1,
     },
     niri = {
@@ -1366,8 +1368,8 @@ local settings: OmniWMSettings = {
         links = {},
         programs = {},
         services = {
-            lyrics = true,
-            weather = true,
+            lyrics = false,
+            weather = false,
         },
         widgets = {},
     },
@@ -1391,7 +1393,7 @@ local settings: OmniWMSettings = {
     },
     windowSwitcher = {
         commandTab = "activeWorkspace",
-        enabled = false,
+        enabled = true,
         optionTab = "allWorkspaces",
         order = "omniLayout",
         scope = "allWorkspaces",
@@ -1444,7 +1446,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "454CECD4-5E9D-4ED1-95D7-979D48817F5F",
-            layoutType = "niri",
+            layoutType = "dwindle",
             monitorAssignment = {
                 type = "main",
             },
@@ -1473,40 +1475,6 @@ local settings: OmniWMSettings = {
                 type = "main",
             },
             name = "5",
-        },
-        {
-            displayName = "❤️",
-            id = "5953F2BF-A378-4266-91B2-287174C4FA4D",
-            layoutType = "niri",
-            monitorAssignment = {
-                type = "secondary",
-            },
-            name = "6",
-        },
-        {
-            displayName = "🚀",
-            id = "A7D5E104-6985-4516-8ED5-07F144F2A33D",
-            layoutType = "niri",
-            monitorAssignment = {
-                type = "secondary",
-            },
-            name = "7",
-        },
-        {
-            id = "0E18F6B0-345A-4078-8B21-33641F07A861",
-            layoutType = "niri",
-            monitorAssignment = {
-                type = "main",
-            },
-            name = "8",
-        },
-        {
-            id = "8D4D711C-2B2F-4FEC-86BF-FA952037738A",
-            layoutType = "niri",
-            monitorAssignment = {
-                type = "main",
-            },
-            name = "9",
         },
     },
 }
