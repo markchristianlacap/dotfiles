@@ -1,8 +1,9 @@
-if [ -z "$DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
-   exec mango 
+if [[ "$OSTYPE" == linux* && -z "$DISPLAY" ]] && \
+  [[ "$(tty 2>/dev/null)" == "/dev/tty1" ]] && command -v mango >/dev/null 2>&1; then
+   exec mango
 fi
 
-
-# Added by OrbStack: command-line tools and integration
-# This won't be added again if you remove it.
-source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+if [[ "$OSTYPE" == darwin* && -r "$HOME/.orbstack/shell/init.zsh" ]]; then
+  # Added by OrbStack: command-line tools and integration.
+  source "$HOME/.orbstack/shell/init.zsh" 2>/dev/null || :
+fi
