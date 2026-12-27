@@ -1,0 +1,9 @@
+font-family = Maple Mono NF
+font-size = 18
+
+background-opacity = 0.9
+window-padding-x = 10
+window-padding-y = 10
+
+bell-features = no-audio,no-system
+macos-titlebar-style = hidden
