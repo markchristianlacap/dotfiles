@@ -160,7 +160,7 @@ local settings: OmniWMSettings = {
         moveToRootStable = true,
         resizeStepPercent = 5,
         singleWindowFit = "fill",
-        smartSplit = true,
+        smartSplit = false,
         splitWidthMultiplier = 1,
         useGlobalGaps = true,
     },
@@ -1446,7 +1446,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "454CECD4-5E9D-4ED1-95D7-979D48817F5F",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },

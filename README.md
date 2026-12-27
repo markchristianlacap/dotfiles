@@ -1,34 +1,24 @@
-# dotfiles
+# Dotfiles
 
-Personal dotfiles for Arch Linux (dwm) and macOS (Hammerspoon).
+Personal configuration files for macOS and Linux, managed with GNU Stow.
 
-## Arch Linux
+## What's included
 
-- wm: dwm, st, dmenu, dwmblocks-async
-- display: picom, dunst, sxhkd, feh, flameshot
-- audio: pipewire, amixer, pavucontrol
-- shell: zsh, tmux, zoxide
-- files: yazi, fzf, eza
-- configs: dunst, kitty, nvim, picom, pipewire, sxhkd, tmux
-- scripts: battery, bluetooth, powermenu, tmux-session
-- fonts: Iosevka SS04, Nerd Fonts Symbols
+- **macOS:** OmniWM configuration and keybindings.
+- **Linux:** Dunst configuration and a Zsh login hook that starts MangoWC on the first virtual terminal.
+- **Shared:** Zsh, Ghostty, Neovim, and tmux configurations.
+- **Scripts:** `powermenu.sh` and `remmina.sh` in `.scripts/`.
 
-## macOS
-
-- wm: Hammerspoon (dwm-like tiling)
-- terminal: kitty
-- shell: zsh, tmux, zoxide
-- configs: kitty, nvim, tmux
-- fonts: Iosevka SS04, Nerd Fonts Symbols
-
-## Shared
-
-- editor: Neovim (LSP, blink.cmp, snacks.nvim)
-- theme: Kanagawa Dragon
+Neovim is configured with LSP, completion, Treesitter, and the Kanagawa colorscheme. The tmux configuration uses the Kanagawa Dragon theme.
 
 ## Install
 
-```
-git clone https://github.com/markchristianlacap/dotfiles.git
+Install [GNU Stow](https://www.gnu.org/software/stow/) and clone this repository, then run Stow from the repository root:
+
+```sh
+git clone https://github.com/markchristianlacap/dotfiles.git ~/dotfiles
+cd ~/dotfiles
 stow .
 ```
+
+Stow creates symlinks in your home directory. Back up or move any existing files that conflict before running it. Review the shell configuration and scripts before use; some paths and commands may be specific to this setup.
