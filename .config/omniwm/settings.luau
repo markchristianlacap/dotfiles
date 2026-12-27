@@ -599,19 +599,19 @@ local settings: OmniWMSettings = {
             id = "moveColumnToWorkspace.8",
         },
         {
-            binding = "Option+Shift+Left Arrow",
+            binding = "Option+Shift+H",
             id = "move.left",
         },
         {
-            binding = "Option+Shift+Down Arrow",
+            binding = "Option+Shift+J",
             id = "move.down",
         },
         {
-            binding = "Option+Shift+Up Arrow",
+            binding = "Option+Shift+K",
             id = "move.up",
         },
         {
-            binding = "Option+Shift+Right Arrow",
+            binding = "Option+Shift+L",
             id = "move.right",
         },
         {
@@ -1207,7 +1207,7 @@ local settings: OmniWMSettings = {
             id = "toggleFocusedWindowFloating",
         },
         {
-            binding = "Unassigned",
+            binding = "Option+W",
             id = "closeFocusedWindow",
         },
         {
@@ -1247,7 +1247,7 @@ local settings: OmniWMSettings = {
             id = "toggleQuakeTerminal",
         },
         {
-            binding = "Option+Shift+L",
+            binding = "Option+Shift+N",
             id = "toggleWorkspaceLayout",
         },
         {
@@ -1438,7 +1438,7 @@ local settings: OmniWMSettings = {
     workspaces = {
         {
             id = "AD36F001-C57E-41A5-AC1D-DF5249D007F0",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },
