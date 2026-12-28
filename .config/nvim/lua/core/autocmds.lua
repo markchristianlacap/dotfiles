@@ -1,7 +1,7 @@
 vim.api.nvim_create_autocmd("TextYankPost", {
   desc = "Highlight when yanking (copying) text",
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op({ higroup = "IncSearch", timeout = 500 })
   end,
 })
 ---@type table<number, {token:lsp.ProgressToken, msg:string, done:boolean}[]>

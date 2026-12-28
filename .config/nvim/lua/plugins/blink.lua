@@ -1,4 +1,22 @@
 local cmp = require("blink.cmp")
+local unknown_path_types = {
+  link = true,
+  socket = true,
+  fifo = true,
+  char = true,
+  block = true,
+  unknown = true,
+}
+
+local function path_icon(ctx)
+  local file_type = ctx.item.data.type
+  if unknown_path_types[file_type] then
+    return require("mini.icons").get("os", "")
+  end
+
+  return require("mini.icons").get(file_type, ctx.label)
+end
+
 cmp.setup({
   keymap = {
     preset = "enter",
@@ -22,12 +40,7 @@ cmp.setup({
                 return (require("lspkind").symbol_map[ctx.kind] or "") .. ctx.icon_gap
               end
 
-              local is_unknown_type =
-                  vim.tbl_contains({ "link", "socket", "fifo", "char", "block", "unknown" }, ctx.item.data.type)
-              local mini_icon, _ = require("mini.icons").get(
-                is_unknown_type and "os" or ctx.item.data.type,
-                is_unknown_type and "" or ctx.label
-              )
+              local mini_icon = path_icon(ctx)
 
               return (mini_icon or ctx.kind_icon) .. ctx.icon_gap
             end,
@@ -37,12 +50,7 @@ cmp.setup({
                 return ctx.kind_hl
               end
 
-              local is_unknown_type =
-                  vim.tbl_contains({ "link", "socket", "fifo", "char", "block", "unknown" }, ctx.item.data.type)
-              local mini_icon, mini_hl = require("mini.icons").get(
-                is_unknown_type and "os" or ctx.item.data.type,
-                is_unknown_type and "" or ctx.label
-              )
+              local mini_icon, mini_hl = path_icon(ctx)
               return mini_icon ~= nil and mini_hl or ctx.kind_hl
             end,
           },

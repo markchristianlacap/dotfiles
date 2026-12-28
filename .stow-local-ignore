@@ -23,6 +23,5 @@ _darcs
 ^/COPYING
 \.xinitrc
 \.Xresources
-.*\.png
-.*\.jpg
 \.config/tmux/plugins
+\.DS_Store

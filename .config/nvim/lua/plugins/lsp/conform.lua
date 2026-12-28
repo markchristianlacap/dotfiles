@@ -3,20 +3,23 @@ local function eslint_or_lsp(bufnr)
   if #clients > 0 then
     vim.cmd("LspEslintFixAll")
     return { lsp_format = "never" }
-  else
-    return { lsp_format = "first" }
   end
+
+  return { lsp_format = "first" }
 end
+
+local formatters_by_ft = {
+  lua = { "stylua" },
+  cs = { "csharpier", lsp_format = "first" },
+  ["*"] = {},
+}
+
+for _, filetype in ipairs({ "vue", "typescript", "javascript", "json" }) do
+  formatters_by_ft[filetype] = eslint_or_lsp
+end
+
 require("conform").setup({
-  formatters_by_ft = {
-    lua = { "stylua" },
-    cs = { "csharpier", lsp_format = "first" },
-    vue = eslint_or_lsp,
-    typescript = eslint_or_lsp,
-    javascript = eslint_or_lsp,
-    json = eslint_or_lsp,
-    ["*"] = {},
-  },
+  formatters_by_ft = formatters_by_ft,
   timeout_ms = 5000,
   format_on_save = {},
 })

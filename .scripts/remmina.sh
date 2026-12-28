@@ -1,4 +1,3 @@
-
 #!/bin/sh
 
 DIR="$HOME/.local/share/remmina"
