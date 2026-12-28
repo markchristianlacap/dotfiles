@@ -20,6 +20,7 @@ vim.lsp.enable({
   "cssls",
   "cspell_ls",
   "copilot",
+  "rust_analyzer",
 })
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(ev)
