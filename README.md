@@ -11,7 +11,22 @@ Personal macOS and Linux configurations, managed with [GNU Stow](https://www.gnu
 | Shared | Zsh, Ghostty, Neovim, and tmux |
 | Scripts | `powermenu.sh` and `remmina.sh` in `.scripts/` |
 
-Neovim includes LSP, completion, formatting, Treesitter, and the Kanagawa colorscheme. Tmux uses the Kanagawa Dragon theme and TPM-managed plugins.
+Neovim includes LSP, completion, formatting, Treesitter, and the Kanagawa colorscheme. Kanagawa is the shared color system: OmniWM and Ghostty use Dragon in dark mode and Lotus in light mode, while MangoWC, Mangobar, and Dunst use Dragon. Neovim maps dark/light mode to Dragon/Lotus, and tmux uses Ukiyo's Kanagawa theme family.
+
+### Kanagawa variants
+
+| Variant | Use |
+| --- | --- |
+| Dragon | Default dark palette; selected by OmniWM and tmux. |
+| Wave | Alternate dark palette. |
+| Lotus | Light palette; selected automatically for light mode. |
+
+The semantic status colors are contrast-adjusted where needed while retaining Kanagawa's hue and character.
+
+- **OmniWM:** `kanagawa` selects Dragon in dark mode and Lotus in light mode. Use `omniwmctl shell theme kanagawa-wave` or `omniwmctl shell theme kanagawa-lotus` to select the other variants.
+- **Neovim:** dark mode uses Dragon and light mode uses Lotus. Use `:colorscheme kanagawa-wave`, `:colorscheme kanagawa-dragon`, or `:colorscheme kanagawa-lotus` to preview/select a variant.
+- **tmux:** Ukiyo's theme menu is on `prefix + T`; choose Kanagawa and then Wave, Dragon, or Lotus. Run `prefix + I` after updating to install the Ukiyo TPM plugin.
+- **Ghostty:** uses its built-in Dragon/Lotus light-dark pair. Change the dark theme name to `Kanagawa Wave` in `config.ghostty` to use Wave instead; OmniWM's separate Ghostty theme writer is disabled to avoid conflicting selections.
 
 ## Install
 

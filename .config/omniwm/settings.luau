@@ -83,7 +83,7 @@ local settings: OmniWMSettings = {
     appTheming = {
         custom = {},
         ghostty = {
-            enabled = true,
+            enabled = false,
         },
         kitty = {
             enabled = false,

@@ -3,7 +3,7 @@
     font-family: "Maple Mono NF CN";
     font-size: 12px;
     font-weight: normal;
-    color: #d5c4a1;
+    color: #c5c9c5;
     background-color: transparent;
     padding: 0px 6px;
     margin: 0px 2px;
@@ -11,11 +11,11 @@
 }
 
 #bar {
-    background: none;
+    background-color: #181616;
     margin: 5px 10px;
 }
 #bar.sel {
-    background: none;
+    background-color: #181616;
 }
 
 #tags {
@@ -23,56 +23,56 @@
     margin: 0px;
 }
 #tags.active {
-    color: #8ec07c;
+    color: #87a987;
     font-weight: bold;
 }
 #tags.occupied {
-    color: #ebdbb2;
+    color: #c8c093;
 }
 #tags.empty {
-    color: #928374;
+    color: #9e9b93;
 }
 #tags.urgent {
-    color: #fb4934;
+    color: #c4746e;
     font-weight: bold;
 }
 
 #overview {
-    color: #8ec07c;
+    color: #87a987;
 }
 
 #layout {
     min-width: 34px;
     margin: 0px 4px;
-    color: #a89984;
+    color: #a6a69c;
 }
 #title {
-    color: #a89984;
+    color: #a6a69c;
 }
 
 #clock {
-    color: #ebdbb2;
+    color: #c5c9c5;
     font-weight: bold;
 }
 #clock.date {
-    color: #a89984;
+    color: #a6a69c;
     font-weight: normal;
 }
 
 #temperature.warning {
-    color: #fb4934;
+    color: #c4b28a;
 }
 #temperature.critical {
-    color: #fb4934;
+    color: #c4746e;
     font-weight: bold;
 }
 #network.disconnected {
-    color: #fb4934;
+    color: #c4746e;
 }
 
 #custom-power {
     margin: 0px 5px;
-    color: #a89984;
+    color: #a6a69c;
 }
 
 #tray {
@@ -80,15 +80,15 @@
 }
 
 menu {
-    background-color: #282828;
-    border-color: #504945;
+    background-color: #1d1c19;
+    border-color: #393836;
     border-radius: 6px;
     font-size: 12px;
 }
 menuitem {
-    color: #ebdbb2;
+    color: #c5c9c5;
 }
 menuitem:hover {
-    color: #ebdbb2;
-    background-color: #3c3836;
+    color: #c5c9c5;
+    background-color: #282727;
 }

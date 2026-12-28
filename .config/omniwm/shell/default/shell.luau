@@ -2,7 +2,7 @@
 -- Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
 
 return {
-    theme = "native",
+    theme = "kanagawa",
     leading = { "apple-menu", "app-menu", "omniwm", "workspaces", "scratchpads" },
     center = { "active-window" },
     trailing = {
