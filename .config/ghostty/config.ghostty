@@ -12,3 +12,4 @@ bell-features = no-audio,no-system
 macos-titlebar-style = hidden
 shell-integration-features = ssh-env,ssh-terminfo
 keybind = ctrl+enter=unbind
+clipboard-paste-protection = false
