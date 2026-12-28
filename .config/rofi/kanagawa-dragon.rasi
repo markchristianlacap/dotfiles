@@ -1,0 +1,145 @@
+/**
+ * Kanagawa Dragon theme for Rofi
+ * Palette follows .config/omniwm/shell/default/lib/kanagawa-palette.luau
+ */
+
+* {
+    bg: #181616;
+    surface: #1D1C19;
+    raised: #282727;
+    border: #393836;
+
+    fg: #C5C9C5;
+    muted: #9E9B93;
+
+    accent: #8BA4B0;
+    accent-fg: #181616;
+    success: #87A987;
+    warning: #C4B28A;
+    error: #C4746E;
+
+    background-color: @bg;
+    text-color: @fg;
+}
+
+window {
+    width: 42%;
+    location: center;
+    anchor: center;
+
+    padding: 14px;
+    border: 1px;
+    border-color: @border;
+    border-radius: 12px;
+    background-color: @bg;
+}
+
+mainbox {
+    spacing: 12px;
+    children: [ inputbar, message, listview ];
+}
+
+inputbar {
+    padding: 10px 12px;
+    spacing: 10px;
+    border: 1px;
+    border-color: @border;
+    border-radius: 8px;
+    background-color: @surface;
+    children: [ prompt, entry, case-indicator ];
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder: "Search applications…";
+    placeholder-color: @muted;
+}
+
+case-indicator {
+    text-color: @muted;
+}
+
+message {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background-color: @raised;
+    text-color: @muted;
+}
+
+listview {
+    padding: 2px;
+    spacing: 4px;
+    lines: 8;
+    columns: 1;
+    dynamic: true;
+    scrollbar: false;
+    background-color: @bg;
+}
+
+element {
+    orientation: horizontal;
+    padding: 8px 10px;
+    spacing: 10px;
+    border-radius: 7px;
+    background-color: @bg;
+    children: [ element-icon, element-text ];
+}
+
+element selected.normal {
+    background-color: @accent;
+}
+
+element normal.active,
+element alternate.active {
+    background-color: @success;
+}
+
+element normal.urgent,
+element alternate.urgent {
+    background-color: @error;
+}
+
+element selected.active {
+    background-color: @success;
+}
+
+element selected.urgent {
+    background-color: @error;
+}
+
+element-text {
+    vertical-align: 0.5;
+    background-color: inherit;
+    text-color: @fg;
+}
+
+element-icon {
+    size: 1.2em;
+    vertical-align: 0.5;
+    background-color: inherit;
+}
+
+element selected.normal element-text,
+element selected.normal element-icon,
+element.active element-text,
+element.active element-icon,
+element.urgent element-text,
+element.urgent element-icon {
+    text-color: @accent-fg;
+}
+
+textbox {
+    background-color: inherit;
+    text-color: @fg;
+}
+
+error-message {
+    padding: 12px;
+    border: 1px;
+    border-color: @error;
+    border-radius: 8px;
+    background-color: @surface;
+}
