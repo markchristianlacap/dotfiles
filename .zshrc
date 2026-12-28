@@ -54,12 +54,12 @@ PROMPT='%F{green}%n%f %F{blue}%~%f %F{red}$(git_branch)%f
 ########################################
 # Functions
 ########################################
-y() {
-  local tmp=$(mktemp) cwd
-  yazi "$@" --cwd-file="$tmp"
-  IFS= read -r cwd < "$tmp"
-  [[ -n "$cwd" && "$cwd" != "$PWD" ]] && cd -- "$cwd"
-  rm -f "$tmp"
+function y() {
+	local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+	command yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
+	command rm -f -- "$tmp"
 }
 
 ########################################
