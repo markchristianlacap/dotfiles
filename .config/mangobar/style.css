@@ -1,32 +1,13 @@
-/* =========================================================
- * mangobar style (only modules/properties this bar supports)
- *
- * Modules: bar / tags / layout / title / overview /
- *          clock / cpu / mem / temperature / brightness / volume /
- *          network / keymode / keyboardlayout / tray / custom-<name>
- * Tag states: tags.active / tags.occupied / tags.urgent / tags.empty
- * Network states: network.connected / network.disconnected /
- *                 network.wifi / network.ethernet
- * Temperature states: temperature.warning / temperature.critical
- * Properties: color / background / padding / margin / border-radius /
- *             min-width / font-family / font-size / font-weight
- * ========================================================= */
-
-/* ==================== Font ==================== */
-/* font-family / font-size / font-weight.
- * The config.jsonc "font" value is the fallback when CSS sets no font. */
+/* Mangobar: quiet defaults with color reserved for meaningful states. */
 * {
     font-family: "Maple Mono NF CN";
     font-size: 12px;
-    font-weight: bold;
-}
-
-* {
-    color: #ebdbb2;
-    background-color: #504945;
-    padding: 0px 10px;
-    margin: 5px 1px;
-    border-radius: 100px;
+    font-weight: normal;
+    color: #d5c4a1;
+    background-color: transparent;
+    padding: 0px 6px;
+    margin: 0px 2px;
+    border-radius: 0px;
 }
 
 #bar {
@@ -38,132 +19,76 @@
 }
 
 #tags {
-    padding: 0px 13px;
-    margin: 0px 2px;
+    padding: 0px 8px;
+    margin: 0px;
 }
-
 #tags.active {
-    background-color: #83a598;
-    color: #1b1a1a;
+    color: #8ec07c;
+    font-weight: bold;
 }
 #tags.occupied {
-    background-color: #504945;
     color: #ebdbb2;
-}
-#tags.urgent {
-    background-color: #fb4934;
-    color: #1b1a1a;
 }
 #tags.empty {
-    background-color: #201b14;
-    color: #ebdbb2;
+    color: #928374;
+}
+#tags.urgent {
+    color: #fb4934;
+    font-weight: bold;
 }
 
-/* Overview mode */
 #overview {
-    background-color: #83a598;
-    color: #1b1a1a;
+    color: #8ec07c;
 }
 
-/* Layout symbol */
 #layout {
-    background-color: #bd788a;
-    color: #111111;
     min-width: 34px;
-    margin: 5px 5px;
+    margin: 0px 4px;
+    color: #a89984;
 }
-
-/* Window title */
 #title {
-    background-color: #bd788a;
-    color: #111111;
+    color: #a89984;
 }
 
-/* Right-side system modules */
 #clock {
-    background-color: #c4b595;
-    color: #1b1a1a;
+    color: #ebdbb2;
+    font-weight: bold;
 }
-/* Date module (clock#date), separate from time */
 #clock.date {
-    background-color: #b8bb26;
-    color: #1b1a1a;
+    color: #a89984;
+    font-weight: normal;
 }
-#cpu {
-    padding: 0px 15px;
-    background-color: #c4b595;
-    color: #1b1a1a;
-}
-#mem {
-    background-color: #83a598;
-    color: #1b1a1a;
-}
-#temperature {
-    background-color: #89A875;
-    color: #1b1a1a;
-}
+
 #temperature.warning {
-    background-color: #fb4934;
+    color: #fb4934;
 }
 #temperature.critical {
-    background-color: #fb4934;
-}
-#brightness {
-    background-color: #d3869b;
-    color: #1b1a1a;
-}
-#volume {
-    background-color: #d19e27;
-    color: #1b1a1a;
-}
-#network {
-    background-color: #b8bb26;
-    color: #1b1a1a;
-}
-/* Network link states: swap the icon/colors per connection type. */
-#network.wifi {
-    background-color: #83a598;
-    color: #1b1a1a;
-}
-#network.ethernet {
-    background-color: #b8bb26;
-    color: #1b1a1a;
+    color: #fb4934;
+    font-weight: bold;
 }
 #network.disconnected {
-    background-color: #fb4934;
-    color: #1b1a1a;
-}
-#keymode {
-    background-color: #83a598;
-    color: #1b1a1a;
-}
-#keyboardlayout {
-    background-color: #bd788a;
-    color: #1b1a1a;
+    color: #fb4934;
 }
 
-/* Custom modules use #custom-<name> (e.g. custom/power -> #custom-power) */
 #custom-power {
     margin: 0px 5px;
-    background-color: #90AD9D;
-    color: #000000;
+    color: #a89984;
 }
 
 #tray {
-    background-color: #6B645A;
-    padding: 0px 15px;
+    padding: 0px 8px;
 }
 
 menu {
-    background-color: #201B14;
-    border-color: #ebdbb2;
-    border-radius: 10px;
-    font-size: 14px;
+    background-color: #282828;
+    border-color: #504945;
+    border-radius: 6px;
+    font-size: 12px;
 }
 menuitem {
     color: #ebdbb2;
 }
 menuitem:hover {
-    color: #1b1a1a;
-    background-color: #b8bb26;
+    color: #ebdbb2;
+    background-color: #3c3836;
 }
