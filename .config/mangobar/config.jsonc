@@ -1,0 +1,107 @@
+// mangobar config (JSONC).
+{
+    "layer": "top",
+    "height": 10,
+    "buffer-scale": 1,
+    // "scroll-interval": 100,
+    // "smooth-scrolling-threshold": 5.0,
+    // "sys-interval": 2,  // default refresh interval (seconds) for polled modules
+
+    "modules-left": [
+        "workspaces",
+        "layout"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "hideclients",
+        "tray",
+        "network",
+        "temperature",
+        // "keymode",
+        // "keyboardlayout",
+        "cpu",
+        "memory",
+        "pulseaudio",
+        "backlight",
+        "battery",
+        "custom/power"
+    ],
+
+    "workspaces": {
+        "hide-empty": false,
+        // "pinned": [1, 2],
+        // "tag-names": ["1", "2", "3", "编", "网"],
+        "overview-label": "OVERVIEW",
+        "on-click": "activate",
+        "on-click-right": "toggle"
+    },
+    "layout": {
+        "format": "{}"
+    },
+    "network": {
+        // Placeholders: {ifname}/{} interface, {ipaddr}/{ip} IPv4 address,
+        // {ssid}/{essid}, {signal} icon, {strength}/{signal-percent} percent,
+        // {status}, {type}, {icon}, {down}/{up} (speed in format-alt)
+        "format": "{icon} {ifname}",
+        "format-wifi": "{signal} {ssid}",
+        "format-disconnected": "{icon}",
+        "icon-wifi": "󰖩",
+        "icon-ethernet": "󰈀",
+        "icon-disconnected": "󰖪",
+        "signal-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "format-alt": "↓{down} ↑{up}",
+        // "interval": 1  // seconds; omit to use the global "sys-interval"
+    },
+    "hideclients": {
+        "format": " {}"
+    },
+    "cpu": {
+        "format": " {load}%",
+        // "interval": 1  // seconds; omit to use the global "sys-interval"
+    },
+    "memory": {
+        "format": " {}%",
+        // "interval": 5  // seconds; omit to use the global "sys-interval"
+    },
+    "temperature": {
+        // "thermal-zone": 2,
+        // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+        "critical-threshold": 90,
+        "format": "{icon} {temperatureC}°C",
+        "icons": ["", "", ""]
+    },
+    "backlight": {
+        "format": "{icon} {percent}%",
+        "icons": ["󰃚", "󰃛", "󰃜", "󰃝", "󰃞", "󰃟"],
+        "scroll-step": 2
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}% {bt}",
+        "format-muted": "󰝟 {volume}% {bt}",
+        "icons": ["󰝟", "󰕿", "󰕾"],
+        // "icon-bluetooth": "󰂯",
+        "scroll-step": 5,
+        "max-volume": 150
+    },
+    "battery": {
+        "format": "{icon} {percent}% {ac}",
+        "icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        // "icon-charging": "󰂄",
+        // "icon-full": "󰁹",
+        // "icon-ac": "",
+        // "hide-on-ac": true
+    },
+    "clock": {
+        "format": " {:L%b%d·%A} {:L%H:%M}"
+    },
+    "tray": {
+        "icon-size": 25,
+        "spacing": 10
+    },
+    "custom/power": {
+        "format": "󰣇",
+        "on-click": "~/.scripts/powermenu.sh"
+    }
+}
