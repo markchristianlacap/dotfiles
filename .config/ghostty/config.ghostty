@@ -1,5 +1,6 @@
 font-family = Maple Mono NF
 font-size = 18
+window-inherit-working-directory = false
 
 theme = light:Kanagawa Lotus,dark:Kanagawa Dragon
 
