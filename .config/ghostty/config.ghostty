@@ -10,6 +10,11 @@ window-padding-y = 10
 
 bell-features = no-audio,no-system
 macos-titlebar-style = hidden
+# Inject shell integration so interactive `ssh` uses Ghostty's +ssh wrapper.
+shell-integration = detect
+# Installs xterm-ghostty terminfo remotely and forwards Ghostty environment variables.
 shell-integration-features = ssh-env,ssh-terminfo
+# For forwarded variables to reach a remote session, its sshd_config must allow:
+# AcceptEnv COLORTERM TERM_PROGRAM TERM_PROGRAM_VERSION
 keybind = ctrl+enter=unbind
 clipboard-paste-protection = false

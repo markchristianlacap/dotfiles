@@ -9,23 +9,19 @@
 
     "modules-left": [
         "workspaces",
-        "layout"
+        "layout",
+        "window"
     ],
     "modules-center": [
-        "clock"
     ],
     "modules-right": [
         "hideclients",
         "tray",
         "network",
-        "temperature",
-        // "keymode",
-        // "keyboardlayout",
         "cpu",
         "memory",
         "pulseaudio",
-        "backlight",
-        "battery",
+        "clock",
         "custom/power"
     ],
 
@@ -65,18 +61,7 @@
         "format": " {}%",
         // "interval": 5  // seconds; omit to use the global "sys-interval"
     },
-    "temperature": {
-        // "thermal-zone": 2,
-        // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
-        "critical-threshold": 90,
-        "format": "{icon} {temperatureC}°C",
-        "icons": ["", "", ""]
-    },
-    "backlight": {
-        "format": "{icon} {percent}%",
-        "icons": ["󰃚", "󰃛", "󰃜", "󰃝", "󰃞", "󰃟"],
-        "scroll-step": 2
-    },
+    
     "pulseaudio": {
         "format": "{icon} {volume}% {bt}",
         "format-muted": "󰝟 {volume}% {bt}",
@@ -85,16 +70,8 @@
         "scroll-step": 5,
         "max-volume": 150
     },
-    "battery": {
-        "format": "{icon} {percent}% {ac}",
-        "icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
-        // "icon-charging": "󰂄",
-        // "icon-full": "󰁹",
-        // "icon-ac": "",
-        // "hide-on-ac": true
-    },
     "clock": {
-        "format": " {:L%b%d·%A} {:L%H:%M}"
+        "format": "{:L%b%d·%A} {:L%H:%M}"
     },
     "tray": {
         "icon-size": 25,

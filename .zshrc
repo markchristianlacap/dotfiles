@@ -19,7 +19,6 @@ if command -v brew &>/dev/null; then
 fi
 
 export EDITOR=nvim
-export TERM=xterm-256color
 
 ########################################
 # History
@@ -70,6 +69,7 @@ alias cls=clear
 alias p=pnpm
 alias pa='php artisan'
 alias dc='docker compose'
+# Use Ghostty's SSH setup for terminfo and environment forwarding.
 alias ssh='ghostty +ssh --'
 
 if command -v eza &>/dev/null; then
