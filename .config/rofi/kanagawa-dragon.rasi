@@ -23,7 +23,7 @@
 }
 
 window {
-    width: 42%;
+    width: 36%;
     location: center;
     anchor: center;
 
@@ -54,7 +54,7 @@ prompt {
 }
 
 entry {
-    placeholder: "Search applications…";
+    placeholder: "Type to filter…";
     placeholder-color: @muted;
 }
 
@@ -74,6 +74,7 @@ listview {
     spacing: 4px;
     lines: 8;
     columns: 1;
+    fixed-height: false;
     dynamic: true;
     scrollbar: false;
     background-color: @bg;

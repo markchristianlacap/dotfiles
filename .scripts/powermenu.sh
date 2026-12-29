@@ -1,36 +1,60 @@
 #!/bin/sh
+set -eu
 
-# Power menu
+notify_error() {
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send "Power menu" "$1" || :
+    else
+        printf 'Power menu: %s\n' "$1" >&2
+    fi
+}
 
-options="  Lock
-󰤄  Suspend
-󰜉  Logout
-  Reboot
-  Shutdown"
+run_action() {
+    action=$1
+    shift
 
-choice=$(printf '%s\n' "$options" | rofi -dmenu -i -p "Power Menu" -l 5)
+    if ! command -v "$action" >/dev/null 2>&1; then
+        notify_error "$action is not installed"
+        return 1
+    fi
+
+    if ! "$action" "$@"; then
+        notify_error "Could not run $action"
+        return 1
+    fi
+}
+
+lock_screen() {
+    for locker in swaylock hyprlock; do
+        if command -v "$locker" >/dev/null 2>&1; then
+            run_action "$locker"
+            return
+        fi
+    done
+
+    run_action loginctl lock-session
+}
+
+if ! command -v rofi >/dev/null 2>&1; then
+    notify_error "rofi is not installed"
+    exit 1
+fi
+
+if ! choice=$(printf '%s\n' \
+    '  Lock screen' \
+    '󰤄  Suspend' \
+    '󰜉  Log out' \
+    '  Reboot' \
+    '  Shut down' |
+    rofi -dmenu -i -p 'Power' -l 5); then
+    exit 0
+fi
 
 case "$choice" in
-    "  Lock")
-        if command -v swaylock >/dev/null 2>&1; then
-            swaylock
-        elif command -v hyprlock >/dev/null 2>&1; then
-            hyprlock
-        else
-            loginctl lock-session
-        fi
-        ;;
-    "󰤄  Suspend")
-        systemctl suspend
-        ;;
-    "󰜉  Logout")
-        mangoctl quit
-        ;;
-    "  Reboot")
-        systemctl reboot
-        ;;
-    "  Shutdown")
-        systemctl poweroff
-        ;;
+    '  Lock screen') lock_screen ;;
+    '󰤄  Suspend') run_action systemctl suspend ;;
+    '󰜉  Log out') run_action mangoctl quit ;;
+    '  Reboot') run_action systemctl reboot ;;
+    '  Shut down') run_action systemctl poweroff ;;
 esac
 
