@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "backend-tmux": {
+      "rev": "9e9e6aa9b3eb7a8d3896a993611622ac97abff52",
+      "src": "https://github.com/smart-splits-nvim/backend-tmux"
+    },
     "blink.cmp": {
       "rev": "e0d51adba95174760e2e1454fe39543d96194118",
       "src": "https://github.com/saghen/blink.cmp",
@@ -63,7 +67,7 @@
     },
     "smart-splits.nvim": {
       "rev": "f619cc883a24da346cfb4a2cbed0f734991db5df",
-      "src": "https://github.com/mrjones2014/smart-splits.nvim"
+      "src": "https://github.com/smart-splits-nvim/smart-splits.nvim"
     },
     "snacks.nvim": {
       "rev": "f0b53692ffae53647b2cfd2627e8d9254994fa04",
