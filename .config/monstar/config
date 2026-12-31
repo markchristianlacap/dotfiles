@@ -1,0 +1,13 @@
+font-family = MapleMono NF
+font-size = 15
+
+theme = light:Kanagawa Wave,dark:Kanagawa Dragon
+
+background-opacity = 0.8
+window-padding-x = 10
+window-padding-y = 10
+mouse-scroll-multiplier = precision:1,discrete:3
+smooth-scrolling = true
+
+# Monstar does not inject Ghostty-style SSH terminfo integration.
+term = xterm-256color
