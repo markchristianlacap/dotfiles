@@ -9,16 +9,16 @@ local modkey = "Mod4"
 local terminal = "monstar"
 
 local colors = {
-	fg = "#c0cbf5",
-	bg = "#1a1b26",
-	blue = "#7aa2f7",
-	lavender = "#929dcc",
-	grey = "#4d4d4d",
-	dark = "#414565",
-	cyan = "#0db9d7",
-	green = "#9ece6a",
-	red = "#f7768e",
-	purple = "#ad8ee6",
+	fg = "#c5c9c5",
+	bg = "#181616",
+	blue = "#8ba4b0",
+	lavender = "#a292a3",
+	grey = "#625e5a",
+	dark = "#393836",
+	cyan = "#8ea4a2",
+	green = "#87a987",
+	red = "#c4746e",
+	purple = "#8992a7",
 }
 
 local tags = { "1", "2", "3", "4", "5" }
@@ -50,7 +50,7 @@ oxwc.set_floating_position("center")
 
 -- Appearance
 oxwc.border.set_width(2)
-oxwc.border.set_focused_color(colors.lavender)
+oxwc.border.set_focused_color(colors.green)
 oxwc.border.set_unfocused_color(colors.grey)
 oxwc.gaps.set_inner(10)
 oxwc.gaps.set_outer(10)
@@ -67,8 +67,8 @@ oxwc.rule.add({ app_id = "viber", floating = true })
 oxwc.rule.add({ app_id = "dev.noctalia.luciole", floating = true, width = 0.5 })
 oxwc.rule.add({ app_id = "scratchpad", floating = true })
 oxwc.rule.add({ app_id = "mpv", width = 0.66 })
--- oxwc.rule.add({ app_id = "firefox", tag = 2 })
--- oxwc.rule.add({ title = "Picture-in-Picture", floating = true })
+oxwc.rule.add({ app_id = "xdg-desktop-portal-gtk", floating = true })
+oxwc.rule.add({ title = "Picture-in-Picture", floating = true })
 
 -- Bar
 oxwc.bar.set_font("MapleMono NF:style=Bold:size=10")
