@@ -43,7 +43,7 @@ oxwc.set_focus_follows_mouse(true)
 -- oxwc.set_xwayland_unscaled(true)
 oxwc.set_repeat_rate(35, 200)
 -- oxwc.set_cursor_theme("Adwaita", 24)
-oxwc.autostart({ "oxwc-bar" })
+oxwc.autostart({ "oxwc-bar", "dunst" })
 oxwc.set_startup("swaybg -i ~/Pictures/wallpaper.jpg")
 
 -- Layouts: "scrolling" (niri style strip) and "tiling" (dwm master/stack)
@@ -206,6 +206,10 @@ key.bind({ modkey }, "Grave", oxwc.spawn("monstar --app-id scratchpad"), "Scratc
 key.bind({}, "XF86AudioRaiseVolume", oxwc.spawn("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"), "Volume up")
 key.bind({}, "XF86AudioLowerVolume", oxwc.spawn("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), "Volume down")
 key.bind({}, "XF86AudioMute", oxwc.spawn("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), "Toggle mute")
+
+-- Brightness controls
+key.bind({}, "XF86MonBrightnessUp", oxwc.spawn("brightnessctl set 5%+"), "Brightness up")
+key.bind({}, "XF86MonBrightnessDown", oxwc.spawn("brightnessctl --min-value=5% set 5%-"), "Brightness down")
 
 -- Outputs (optional)
 -- oxwc.output.set("DP-1", { mode = "2560x1440@144", position = { x = 0, y = 0 }, scale = 1 })
