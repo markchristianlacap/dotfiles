@@ -86,6 +86,13 @@ oxwc.bar.set_blocks({
 		underline = true,
 		interval = 9999,
 	}),
+	oxwc.bar.block.shell({
+		command = 'wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk \'{ if ($3 == "[MUTED]") print "Muted"; else printf "%d%%\\n", $2 * 100 }\'',
+		format = "VOL: {}",
+		color = colors.lavender,
+		underline = true,
+		interval = 1,
+	}),
 	oxwc.bar.block.cpu_temp({ format = "TEMP: {}", underline = true, color = colors.purple }),
 	oxwc.bar.block.ram({ format = "RAM {used}/{total}", interval = 5, color = colors.blue, underline = true }),
 	oxwc.bar.block.battery({
@@ -164,6 +171,12 @@ key.bind({ modkey, "Shift" }, "N", oxwc.spawn("pavucontrol"), "Volume Control")
 key.bind({ modkey, "Shift" }, "V", oxwc.spawn("viber"), "Viber")
 key.bind({ modkey }, "E", oxwc.spawn("luciole"), "File Manager")
 key.bind({ modkey }, "Grave", oxwc.spawn("monstar --app-id scratchpad"), "Scratchpad")
+
+-- Audio controls (PipeWire)
+key.bind({}, "XF86AudioRaiseVolume", oxwc.spawn("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"), "Volume up")
+key.bind({}, "XF86AudioLowerVolume", oxwc.spawn("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), "Volume down")
+key.bind({}, "XF86AudioMute", oxwc.spawn("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), "Toggle mute")
+
 -- Outputs (optional)
 -- oxwc.output.set("DP-1", { mode = "2560x1440@144", position = { x = 0, y = 0 }, scale = 1 })
 -- oxwc.output.set("eDP-1", { position = { x = 2560, y = 0 }, transform = "90", off = false })
