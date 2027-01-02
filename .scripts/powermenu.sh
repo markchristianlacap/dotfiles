@@ -53,7 +53,7 @@ fi
 case "$choice" in
     '  Lock screen') lock_screen ;;
     '󰤄  Suspend') run_action systemctl suspend ;;
-    '󰜉  Log out') run_action mangoctl quit ;;
+    '󰜉  Log out') run_action loginctl terminate-session $XDG_SESSION_ID ;;
     '  Reboot') run_action systemctl reboot ;;
     '  Shut down') run_action systemctl poweroff ;;
 esac
