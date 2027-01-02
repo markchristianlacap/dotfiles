@@ -81,20 +81,25 @@ oxwc.bar.set_scheme_urgent(colors.bg, colors.red, colors.red)
 oxwc.bar.set_blocks({
 	oxwc.bar.block.shell({
 		command = "ip -4 route get 1.1.1.1 | awk '{print $7}'",
-		format = "IP: {}",
+		format = "IP {}",
 		color = colors.green,
 		underline = true,
 		interval = 9999,
 	}),
 	oxwc.bar.block.shell({
 		command = 'wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk \'{ if ($3 == "[MUTED]") print "Muted"; else printf "%d%%\\n", $2 * 100 }\'',
-		format = "VOL: {}",
+		format = "VOL {}",
 		color = colors.lavender,
 		underline = true,
 		click = "pavucontrol",
 		interval = 1,
 	}),
-	oxwc.bar.block.cpu_temp({ format = "TEMP: {}", underline = true, color = colors.purple }),
+	oxwc.bar.block.shell({
+		command = "sensors | awk '/Tctl:/ {print $2}'",
+		format = "TEMP {}",
+		underline = true,
+		color = colors.purple,
+	}),
 	oxwc.bar.block.ram({
 		format = "RAM {used}/{total}",
 		interval = 5,
