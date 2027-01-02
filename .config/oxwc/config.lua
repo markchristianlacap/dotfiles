@@ -62,7 +62,10 @@ oxwc.input.touchpad({ tap = true, natural_scroll = false, accel_profile = "adapt
 -- oxwc.input.mouse({ scroll_factor = 1.5 })
 
 -- Window rules: match on app_id (class works too) or title
-oxwc.rule.add({ app_id = "pavucontrol", floating = true })
+oxwc.rule.add({ app_id = "org.pulseaudio.pavucontrol", floating = true })
+oxwc.rule.add({ app_id = "viber", floating = true })
+oxwc.rule.add({ app_id = "dev.noctalia.luciole", floating = true, width = 0.5 })
+oxwc.rule.add({ app_id = "scratchpad", floating = true, width = 0.5 })
 oxwc.rule.add({ app_id = "mpv", width = 0.66 })
 -- oxwc.rule.add({ app_id = "firefox", tag = 2 })
 -- oxwc.rule.add({ title = "Picture-in-Picture", floating = true })
@@ -101,8 +104,8 @@ oxwc.bar.set_blocks({
 -- Actions come from the oxwc.* tables or are plain Lua functions.
 local key = oxwc.key
 
-key.bind({ modkey }, "Return", oxwc.spawn_terminal(), "Open terminal")
-key.bind({ modkey }, "D", oxwc.spawn("rofi -show drun"), "Launcher")
+key.bind({ modkey, "Shift" }, "Return", oxwc.spawn_terminal(), "Open terminal")
+key.bind({ modkey }, "Space", oxwc.spawn("rofi -show drun"), "Launcher")
 key.bind({ modkey }, "Q", oxwc.client.kill(), "Close window")
 key.bind({ modkey, "Shift" }, "Q", oxwc.quit(), "Quit oxwc")
 key.bind({ modkey }, "R", oxwc.reload(), "Reload config")
@@ -113,7 +116,7 @@ key.bind({ modkey }, "L", oxwc.client.focus_stack(1), "Focus next")
 key.bind({ modkey, "Shift" }, "H", oxwc.client.move_stack(-1), "Move window back")
 key.bind({ modkey, "Shift" }, "L", oxwc.client.move_stack(1), "Move window forward")
 
-key.bind({ modkey }, "Space", oxwc.client.toggle_floating(), "Toggle floating")
+key.bind({ modkey }, "Return", oxwc.client.toggle_floating(), "Toggle floating")
 key.bind({ modkey, "Shift" }, "F", oxwc.client.toggle_fullscreen(), "Toggle fullscreen")
 key.bind({ modkey }, "F", oxwc.layout.maximize(), "Maximize column")
 key.bind({ modkey }, "Minus", oxwc.layout.cycle_width(-1), "Narrower column")
@@ -157,7 +160,10 @@ key.bind({ modkey, "Shift" }, "S", function()
 end, "Screenshot")
 key.bind({ modkey, "Shift" }, "R", oxwc.spawn("~/.scripts/remmina.sh"), "Remmina")
 key.bind({ modkey, "Shift" }, "X", oxwc.spawn("~/.scripts/powermenu.sh"), "Powermenu")
-
+key.bind({ modkey, "Shift" }, "N", oxwc.spawn("pavucontrol"), "Volume Control")
+key.bind({ modkey, "Shift" }, "V", oxwc.spawn("viber"), "Viber")
+key.bind({ modkey }, "E", oxwc.spawn("luciole"), "File Manager")
+key.bind({ modkey }, "Grave", oxwc.spawn("monstar --app-id scratchpad"), "Scratchpad")
 -- Outputs (optional)
 -- oxwc.output.set("DP-1", { mode = "2560x1440@144", position = { x = 0, y = 0 }, scale = 1 })
 -- oxwc.output.set("eDP-1", { position = { x = 2560, y = 0 }, transform = "90", off = false })
