@@ -1,5 +1,5 @@
 [global]
-    font = Iosevka SS04 10
+    font = MapleMono NF 10
     frame_width = 2
     separator_height = 2
     corner_radius = 2
