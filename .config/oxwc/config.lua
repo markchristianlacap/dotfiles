@@ -91,6 +91,7 @@ oxwc.bar.set_blocks({
 		format = "VOL: {}",
 		color = colors.lavender,
 		underline = true,
+		click = "pavucontrol",
 		interval = 1,
 	}),
 	oxwc.bar.block.cpu_temp({ format = "TEMP: {}", underline = true, color = colors.purple }),
