@@ -3,7 +3,11 @@
 -- Saving this file reloads it. A Lua error keeps the previous config running
 -- and shows a notification. The Lua language server reads lib/oxwc.lua next
 -- to this file for autocomplete and type checking.
+local handle = io.popen("uname -r")
+local release = handle:read("*l")
+handle:close()
 
+local is_aurora = release:find("aurora") ~= nil
 -- "Mod4" is Super, "Mod1" is Alt. "Shift" and "Control" combine with either.
 local modkey = "Mod4"
 local terminal = "monstar"
@@ -22,6 +26,8 @@ local colors = {
 }
 
 local tags = { "1", "2", "3", "4", "5" }
+local temp_command = is_aurora and "cat /sys/class/thermal/thermal_zone0/temp | awk '{printf \"%.1f°C\", $1/1000}'"
+	or "sensors | awk '/Tctl:/ {print $2}'"
 
 -- Basics
 oxwc.set_terminal(terminal)
@@ -58,7 +64,7 @@ oxwc.gaps.set_smart(false)
 
 -- Input
 oxwc.input.keyboard({ layout = "us", variant = "", options = "" })
-oxwc.input.touchpad({ tap = true, natural_scroll = false, accel_profile = "adaptive" })
+oxwc.input.touchpad({ tap = true, natural_scroll = false, accel_profile = "flat" })
 -- oxwc.input.mouse({ scroll_factor = 1.5 })
 
 -- Window rules: match on app_id (class works too) or title
@@ -66,7 +72,7 @@ oxwc.rule.add({ app_id = "org.pulseaudio.pavucontrol", floating = true })
 oxwc.rule.add({ app_id = "viber", floating = true })
 oxwc.rule.add({ app_id = "thunar", floating = true, width = 0.5 })
 oxwc.rule.add({ app_id = "scratchpad", floating = true })
-oxwc.rule.add({ app_id = "mpv", width = 0.66 })
+oxwc.rule.add({ app_id = "mpv", floating = true })
 oxwc.rule.add({ app_id = "xdg-desktop-portal-gtk", floating = true })
 oxwc.rule.add({ title = "Picture-in-Picture", floating = true })
 
@@ -78,7 +84,8 @@ oxwc.bar.set_scheme_normal(colors.fg, colors.bg, colors.bg)
 oxwc.bar.set_scheme_occupied(colors.fg, colors.dark, colors.dark)
 oxwc.bar.set_scheme_selected(colors.bg, colors.blue, colors.blue)
 oxwc.bar.set_scheme_urgent(colors.bg, colors.red, colors.red)
-oxwc.bar.set_blocks({
+
+local bar_blocks = {
 	oxwc.bar.block.shell({
 		command = "ip -4 route get 1.1.1.1 | awk '{print $7}'",
 		format = "IP {}",
@@ -96,8 +103,7 @@ oxwc.bar.set_blocks({
 		interval = 1,
 	}),
 	oxwc.bar.block.shell({
-		-- command = "sensors | awk '/Tctl:/ {print $2}'",
-		command = "cat /sys/class/thermal/thermal_zone0/temp | awk '{printf \"%.1f°C\", $1/1000}'",
+		command = temp_command,
 		format = "TEMP {}",
 		underline = true,
 		color = colors.purple,
@@ -109,18 +115,29 @@ oxwc.bar.set_blocks({
 		underline = true,
 		click = "monstar --app-id scratchpad --window-size-chars 100x35 -e btop",
 	}),
-	oxwc.bar.block.battery({
-		format = "Bat: {}%",
-		charging = "+ Bat: {}%",
-		discharging = "- Bat: {}%",
-		full = "✓ Bat: {}%",
-		interval = 30,
-		color = colors.green,
-		underline = true,
-		battery_name = "macsmc-battery",
-	}),
 	oxwc.bar.block.datetime({ date_format = "%a %b %d %H:%M", interval = 60, color = colors.cyan, underline = true }),
-})
+}
+
+-- Add the battery block only on Aurora, before the datetime block.
+if is_aurora then
+	table.insert(
+		bar_blocks,
+		#bar_blocks,
+		oxwc.bar.block.battery({
+			format = "Bat: {}%",
+			charging = "+ Bat: {}%",
+			discharging = "- Bat: {}%",
+			full = "✓ Bat: {}%",
+			interval = 30,
+			color = colors.green,
+			underline = true,
+			battery_name = "macsmc-battery",
+			click = "monstar --app-id scratchpad -e batctl",
+		})
+	)
+end
+
+oxwc.bar.set_blocks(bar_blocks)
 
 -- Keybindings: oxwc.key.bind(modifiers, key, action [, description])
 -- Actions come from the oxwc.* tables or are plain Lua functions.
@@ -193,4 +210,6 @@ key.bind({}, "XF86AudioMute", oxwc.spawn("wpctl set-mute @DEFAULT_AUDIO_SINK@ to
 -- Outputs (optional)
 -- oxwc.output.set("DP-1", { mode = "2560x1440@144", position = { x = 0, y = 0 }, scale = 1 })
 -- oxwc.output.set("eDP-1", { position = { x = 2560, y = 0 }, transform = "90", off = false })
-oxwc.output.set("eDP-1", { scale = 1.7 })
+if is_aurora then
+	oxwc.output.set("eDP-1", { scale = 1.8 })
+end
