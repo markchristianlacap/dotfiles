@@ -1,6 +1,6 @@
 /**
  * Kanagawa Dragon theme for Rofi
- * Palette follows .config/omniwm/shell/default/lib/kanagawa-palette.luau
+ * Palette follows the Kanagawa Dragon colors.
  */
 
 * {

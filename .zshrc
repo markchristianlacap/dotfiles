@@ -10,14 +10,6 @@ path=(
   $path
 )
 
-if command -v brew &>/dev/null; then
-  HOMEBREW_PREFIX=$(brew --prefix 2>/dev/null)
-  path=("$HOMEBREW_PREFIX/bin" "$HOMEBREW_PREFIX/sbin" $path)
-
-  [[ -d "$HOMEBREW_PREFIX/opt/mysql-client/bin" ]] &&
-    path=("$HOMEBREW_PREFIX/opt/mysql-client/bin" $path)
-fi
-
 export EDITOR=nvim
 export TERM=xterm-256color
 
@@ -101,7 +93,6 @@ zstyle ':completion:*' menu select
 plugin_dirs=(
   "${ZSH_PLUGIN_DIR:-}"
   "${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins"
-  "${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/share}"
   /usr/share/zsh/plugins
   /usr/local/share/zsh/plugins
   /usr/share
