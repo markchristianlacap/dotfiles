@@ -1,21 +1,12 @@
-/**
- * Kanagawa Dragon theme for Rofi
- * Palette follows the Kanagawa Dragon colors.
- */
-
 * {
     bg: #181616;
     surface: #1D1C19;
-    raised: #282727;
     border: #393836;
-
     fg: #C5C9C5;
     muted: #9E9B93;
-
     accent: #8BA4B0;
     accent-fg: #181616;
     success: #87A987;
-    warning: #C4B28A;
     error: #C4746E;
 
     background-color: @bg;
@@ -23,28 +14,25 @@
 }
 
 window {
-    width: 36%;
+    width: 34%;
     location: center;
     anchor: center;
-
-    padding: 14px;
+    padding: 10px;
     border: 1px;
     border-color: @border;
-    border-radius: 12px;
+    border-radius: 8px;
     background-color: @bg;
 }
 
 mainbox {
-    spacing: 12px;
+    spacing: 6px;
     children: [ inputbar, message, listview ];
 }
 
 inputbar {
-    padding: 10px 12px;
-    spacing: 10px;
-    border: 1px;
-    border-color: @border;
-    border-radius: 8px;
+    padding: 7px 10px;
+    spacing: 8px;
+    border-radius: 6px;
     background-color: @surface;
     children: [ prompt, entry, case-indicator ];
 }
@@ -63,15 +51,15 @@ case-indicator {
 }
 
 message {
-    padding: 8px 10px;
-    border-radius: 8px;
-    background-color: @raised;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background-color: @surface;
     text-color: @muted;
 }
 
 listview {
-    padding: 2px;
-    spacing: 4px;
+    padding: 0;
+    spacing: 2px;
     lines: 8;
     columns: 1;
     fixed-height: false;
@@ -82,54 +70,35 @@ listview {
 
 element {
     orientation: horizontal;
-    padding: 8px 10px;
-    spacing: 10px;
-    border-radius: 7px;
+    padding: 6px 8px;
+    border-radius: 5px;
     background-color: @bg;
-    children: [ element-icon, element-text ];
+    children: [ element-text ];
 }
 
 element selected.normal {
     background-color: @accent;
+    text-color: @accent-fg;
 }
 
 element normal.active,
-element alternate.active {
+element alternate.active,
+element selected.active {
     background-color: @success;
+    text-color: @accent-fg;
 }
 
 element normal.urgent,
-element alternate.urgent {
-    background-color: @error;
-}
-
-element selected.active {
-    background-color: @success;
-}
-
+element alternate.urgent,
 element selected.urgent {
     background-color: @error;
+    text-color: @accent-fg;
 }
 
 element-text {
     vertical-align: 0.5;
     background-color: inherit;
-    text-color: @fg;
-}
-
-element-icon {
-    size: 1.2em;
-    vertical-align: 0.5;
-    background-color: inherit;
-}
-
-element selected.normal element-text,
-element selected.normal element-icon,
-element.active element-text,
-element.active element-icon,
-element.urgent element-text,
-element.urgent element-icon {
-    text-color: @accent-fg;
+    text-color: inherit;
 }
 
 textbox {
@@ -138,9 +107,9 @@ textbox {
 }
 
 error-message {
-    padding: 12px;
+    padding: 8px;
     border: 1px;
     border-color: @error;
-    border-radius: 8px;
+    border-radius: 6px;
     background-color: @surface;
 }
