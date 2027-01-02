@@ -116,13 +116,18 @@ local bar_blocks = {
 		click = "monstar --app-id scratchpad --window-size-chars 100x35 -e btop",
 	}),
 	oxwc.bar.block.datetime({ date_format = "%a %b %d %H:%M", interval = 60, color = colors.cyan, underline = true }),
+	oxwc.bar.block.static({
+		text = "",
+		color = colors.red,
+		click = os.getenv("HOME") .. "/.scripts/powermenu.sh",
+	}),
 }
 
--- Add the battery block only on Aurora, before the datetime block.
+-- Add the battery block only on Aurora, before the datetime and power blocks.
 if is_aurora then
 	table.insert(
 		bar_blocks,
-		#bar_blocks,
+		#bar_blocks - 1,
 		oxwc.bar.block.battery({
 			format = "Bat: {}%",
 			charging = "+ Bat: {}%",
