@@ -65,7 +65,7 @@ oxwc.input.touchpad({ tap = true, natural_scroll = false, accel_profile = "adapt
 oxwc.rule.add({ app_id = "org.pulseaudio.pavucontrol", floating = true })
 oxwc.rule.add({ app_id = "viber", floating = true })
 oxwc.rule.add({ app_id = "dev.noctalia.luciole", floating = true, width = 0.5 })
-oxwc.rule.add({ app_id = "scratchpad", floating = true, width = 0.5 })
+oxwc.rule.add({ app_id = "scratchpad", floating = true })
 oxwc.rule.add({ app_id = "mpv", width = 0.66 })
 -- oxwc.rule.add({ app_id = "firefox", tag = 2 })
 -- oxwc.rule.add({ title = "Picture-in-Picture", floating = true })
@@ -95,7 +95,13 @@ oxwc.bar.set_blocks({
 		interval = 1,
 	}),
 	oxwc.bar.block.cpu_temp({ format = "TEMP: {}", underline = true, color = colors.purple }),
-	oxwc.bar.block.ram({ format = "RAM {used}/{total}", interval = 5, color = colors.blue, underline = true }),
+	oxwc.bar.block.ram({
+		format = "RAM {used}/{total}",
+		interval = 5,
+		color = colors.blue,
+		underline = true,
+		click = "monstar --app-id scratchpad --window-size-pixels 980x668 -e btop",
+	}),
 	oxwc.bar.block.battery({
 		format = "Bat: {}%",
 		charging = "+ Bat: {}%",
