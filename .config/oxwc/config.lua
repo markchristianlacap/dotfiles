@@ -64,7 +64,7 @@ oxwc.input.touchpad({ tap = true, natural_scroll = false, accel_profile = "adapt
 -- Window rules: match on app_id (class works too) or title
 oxwc.rule.add({ app_id = "org.pulseaudio.pavucontrol", floating = true })
 oxwc.rule.add({ app_id = "viber", floating = true })
-oxwc.rule.add({ app_id = "dev.noctalia.luciole", floating = true, width = 0.5 })
+oxwc.rule.add({ app_id = "thunar", floating = true, width = 0.5 })
 oxwc.rule.add({ app_id = "scratchpad", floating = true })
 oxwc.rule.add({ app_id = "mpv", width = 0.66 })
 oxwc.rule.add({ app_id = "xdg-desktop-portal-gtk", floating = true })
@@ -85,6 +85,7 @@ oxwc.bar.set_blocks({
 		color = colors.green,
 		underline = true,
 		interval = 9999,
+		click = "monstar --app-id scratchpad -e nmtui",
 	}),
 	oxwc.bar.block.shell({
 		command = 'wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk \'{ if ($3 == "[MUTED]") print "Muted"; else printf "%d%%\\n", $2 * 100 }\'',
@@ -95,7 +96,8 @@ oxwc.bar.set_blocks({
 		interval = 1,
 	}),
 	oxwc.bar.block.shell({
-		command = "sensors | awk '/Tctl:/ {print $2}'",
+		-- command = "sensors | awk '/Tctl:/ {print $2}'",
+		command = "cat /sys/class/thermal/thermal_zone0/temp | awk '{printf \"%.1f°C\", $1/1000}'",
 		format = "TEMP {}",
 		underline = true,
 		color = colors.purple,
@@ -105,7 +107,7 @@ oxwc.bar.set_blocks({
 		interval = 5,
 		color = colors.blue,
 		underline = true,
-		click = "monstar --app-id scratchpad --window-size-pixels 980x668 -e btop",
+		click = "monstar --app-id scratchpad --window-size-chars 100x35 -e btop",
 	}),
 	oxwc.bar.block.battery({
 		format = "Bat: {}%",
@@ -115,8 +117,9 @@ oxwc.bar.set_blocks({
 		interval = 30,
 		color = colors.green,
 		underline = true,
+		battery_name = "macsmc-battery",
 	}),
-	oxwc.bar.block.datetime({ date_format = "%a %b %d  %H:%M", interval = 60, color = colors.cyan, underline = true }),
+	oxwc.bar.block.datetime({ date_format = "%a %b %d %H:%M", interval = 60, color = colors.cyan, underline = true }),
 })
 
 -- Keybindings: oxwc.key.bind(modifiers, key, action [, description])
@@ -179,7 +182,7 @@ key.bind({ modkey, "Shift" }, "R", oxwc.spawn("~/.scripts/remmina.sh"), "Remmina
 key.bind({ modkey, "Shift" }, "X", oxwc.spawn("~/.scripts/powermenu.sh"), "Powermenu")
 key.bind({ modkey, "Shift" }, "N", oxwc.spawn("pavucontrol"), "Volume Control")
 key.bind({ modkey, "Shift" }, "V", oxwc.spawn("viber"), "Viber")
-key.bind({ modkey }, "E", oxwc.spawn("luciole"), "File Manager")
+key.bind({ modkey }, "E", oxwc.spawn("thunar"), "File Manager")
 key.bind({ modkey }, "Grave", oxwc.spawn("monstar --app-id scratchpad"), "Scratchpad")
 
 -- Audio controls (PipeWire)
@@ -190,3 +193,4 @@ key.bind({}, "XF86AudioMute", oxwc.spawn("wpctl set-mute @DEFAULT_AUDIO_SINK@ to
 -- Outputs (optional)
 -- oxwc.output.set("DP-1", { mode = "2560x1440@144", position = { x = 0, y = 0 }, scale = 1 })
 -- oxwc.output.set("eDP-1", { position = { x = 2560, y = 0 }, transform = "90", off = false })
+oxwc.output.set("eDP-1", { scale = 1.7 })
